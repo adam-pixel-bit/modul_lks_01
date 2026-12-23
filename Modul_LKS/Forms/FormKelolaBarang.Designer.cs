@@ -264,6 +264,7 @@
             btnEdit.TabIndex = 27;
             btnEdit.Text = "Edit";
             btnEdit.UseVisualStyleBackColor = false;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnTambah
             // 

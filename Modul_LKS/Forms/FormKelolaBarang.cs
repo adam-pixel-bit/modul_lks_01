@@ -9,11 +9,6 @@ namespace Modul_LKS
         private int? _SelectedIdBarang;
         public FormKelolaBarang()
         {
-            if(!string.Equals(Session.TipeUser, "Gudang", StringComparison.OrdinalIgnoreCase))
-            {
-                MessageBox.Show("Halaman ini hanya untuk Gudang.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                Close();
-            }
             InitializeComponent();
             dgvStockBarang.CellClick += dgvStockBarang_CellContentClick;
         }
@@ -143,10 +138,12 @@ namespace Modul_LKS
                         }
                     }
                 }
-            } catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
             {
                 MessageBox.Show("Kode barang sudah dipakai.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show($"Gagal menambahkan barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -157,7 +154,7 @@ namespace Modul_LKS
             string query = @"SELECT COUNT(*) FROM dbo.tbl_barang WHERE kode_barang = @kode_barang";
             if (idBarangYangSedangDiEdit.HasValue)
             {
-                query += "AND id_barang <> @id_barang";
+                query += " AND id_barang <> @id_barang";
             }
             using (SqlConnection connection = Koneksi.GetConnection())
             {
@@ -199,6 +196,59 @@ namespace Modul_LKS
                     formlogin.Activate();
                 }
                 Close();
+            }
+        }
+
+        private void btnEdit_Click(object sender, EventArgs e)
+        {
+            if(_SelectedIdBarang == null)
+            {
+                MessageBox.Show("Pilih barang yang akan diedit dari tabel", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            try
+            {
+                if(!ValidasiInputBarang(out long jumlah, out long harga))
+                {
+                    return;
+                }
+                DialogResult konfirmasi = MessageBox.Show("Simpan perubahan barang ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if(konfirmasi != DialogResult.Yes)
+                {
+                    return;
+                }
+                const string query = @"UPDATE dbo.tbl_barang SET kode_barang = @kode_barang, nama_barang = @nama_barang, expired_date = @expired_date, jumlah_barang = @jumlah_barang, satuan = @satuan, harga_satuan = @harga_satuan WHERE id_barang = @id_barang ";
+                using(SqlConnection connection = Koneksi.GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.Add("@kode_barang", SqlDbType.NVarChar, 50).Value = txtKodeBarang.Text.Trim();
+                        command.Parameters.Add("@nama_barang", SqlDbType.NVarChar, 50).Value = txtNamaBarang.Text.Trim();
+                        command.Parameters.Add("@expired_date", SqlDbType.Date).Value = dtpExpiredDate.Value.Date;
+                        command.Parameters.Add("@jumlah_barang", SqlDbType.BigInt).Value = jumlah;
+                        command.Parameters.Add("@satuan", SqlDbType.NVarChar, 50).Value = txtSatuan.Text.Trim();
+                        command.Parameters.Add("@harga_satuan", SqlDbType.BigInt).Value =  harga;
+                        command.Parameters.Add("@id_barang", SqlDbType.Int).Value = _SelectedIdBarang.Value;
+                        int jumlahbaris = command.ExecuteNonQuery();
+                        if(jumlahbaris > 0)
+                        {
+                            MessageBox.Show("Data berhasil diperbarui", "Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MuatDataBarang();
+                            ClearForm();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Barang tidak ditemukan", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                }
+            } catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            {
+                MessageBox.Show("Kode barang sudah digunakan barang lain", "Kode duplikat", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            } catch (Exception ex)
+            {
+                MessageBox.Show($"Gagal mengedit barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
     }
