@@ -201,24 +201,24 @@ namespace Modul_LKS
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            if(_SelectedIdBarang == null)
+            if (_SelectedIdBarang == null)
             {
                 MessageBox.Show("Pilih barang yang akan diedit dari tabel", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             try
             {
-                if(!ValidasiInputBarang(out long jumlah, out long harga))
+                if (!ValidasiInputBarang(out long jumlah, out long harga))
                 {
                     return;
                 }
                 DialogResult konfirmasi = MessageBox.Show("Simpan perubahan barang ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                if(konfirmasi != DialogResult.Yes)
+                if (konfirmasi != DialogResult.Yes)
                 {
                     return;
                 }
                 const string query = @"UPDATE dbo.tbl_barang SET kode_barang = @kode_barang, nama_barang = @nama_barang, expired_date = @expired_date, jumlah_barang = @jumlah_barang, satuan = @satuan, harga_satuan = @harga_satuan WHERE id_barang = @id_barang ";
-                using(SqlConnection connection = Koneksi.GetConnection())
+                using (SqlConnection connection = Koneksi.GetConnection())
                 {
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -228,10 +228,10 @@ namespace Modul_LKS
                         command.Parameters.Add("@expired_date", SqlDbType.Date).Value = dtpExpiredDate.Value.Date;
                         command.Parameters.Add("@jumlah_barang", SqlDbType.BigInt).Value = jumlah;
                         command.Parameters.Add("@satuan", SqlDbType.NVarChar, 50).Value = txtSatuan.Text.Trim();
-                        command.Parameters.Add("@harga_satuan", SqlDbType.BigInt).Value =  harga;
+                        command.Parameters.Add("@harga_satuan", SqlDbType.BigInt).Value = harga;
                         command.Parameters.Add("@id_barang", SqlDbType.Int).Value = _SelectedIdBarang.Value;
                         int jumlahbaris = command.ExecuteNonQuery();
-                        if(jumlahbaris > 0)
+                        if (jumlahbaris > 0)
                         {
                             MessageBox.Show("Data berhasil diperbarui", "Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
                             MuatDataBarang();
@@ -243,12 +243,57 @@ namespace Modul_LKS
                         }
                     }
                 }
-            } catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            }
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
             {
                 MessageBox.Show("Kode barang sudah digunakan barang lain", "Kode duplikat", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show($"Gagal mengedit barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void btnHapus_Click(object sender, EventArgs e)
+        {
+            if(_SelectedIdBarang == null)
+            {
+                MessageBox.Show("Pilih barang yang akan dihapus dari tabel", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            DialogResult konfirmasi = MessageBox.Show("Yakin ingin menghapus barang ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if(konfirmasi != DialogResult.Yes)
+            {
+                return;
+            }
+            const string query = @"DELETE FROM dbo.tbl_barang WHERE id_barang = @id_barang";
+            try
+            {
+                using (SqlConnection connection = Koneksi.GetConnection())
+                {
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.Add("@id_barang", SqlDbType.Int).Value = _SelectedIdBarang.Value;
+                        int jumlahbaris = command.ExecuteNonQuery();
+                        if(jumlahbaris > 0)
+                        {
+                            MessageBox.Show("Barang berhasil dihapus.", "Berhasil", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            ClearForm();
+                            MuatDataBarang();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Data barang tidak ditemukan", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        }
+                    }
+                }
+            } catch( SqlException ex) when (ex.Number == 547)
+            {
+                MessageBox.Show("Barang tidak bisa dihapus karena masih digunakan dalam transaksi.", "Data masib digunakan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            } catch(Exception ex)
+            {
+                MessageBox.Show($"Gagal menghapus barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

@@ -251,6 +251,7 @@
             btnHapus.TabIndex = 28;
             btnHapus.Text = "Hapus";
             btnHapus.UseVisualStyleBackColor = false;
+            btnHapus.Click += btnHapus_Click;
             // 
             // btnEdit
             // 
