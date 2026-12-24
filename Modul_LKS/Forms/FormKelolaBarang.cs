@@ -15,6 +15,11 @@ namespace Modul_LKS
 
         private void FormKelolaBarang_Load(object sender, EventArgs e)
         {
+            if(!string.Equals(Session.TipeUser, "Gudang", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Halaman ini hanya untuk Gudang.", "Perngatan", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Close();
+            }
             MuatDataBarang();
         }
 

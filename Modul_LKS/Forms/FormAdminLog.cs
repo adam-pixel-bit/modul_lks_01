@@ -16,6 +16,11 @@ namespace Modul_LKS
 
         private void FormAdminLog_Load(object sender, EventArgs e)
         {
+            if(!string.Equals(Session.TipeUser, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Halaman ini hanya untuk Admin", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
+            }
             MuatLog(DateTime.Today.AddMonths(-1), DateTime.Today.AddDays(1));
         }
 

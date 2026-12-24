@@ -23,6 +23,11 @@ namespace Modul_LKS.Forms
 
         private void FormKelolaUser_Load(object sender, EventArgs e)
         {
+            if(!string.Equals(Session.TipeUser, "Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Halaman ini hanya untuk Admin.", "peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Close();
+            }
             MuatDataUser();
         }
 

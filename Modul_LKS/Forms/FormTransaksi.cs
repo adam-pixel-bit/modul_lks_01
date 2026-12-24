@@ -2,11 +2,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
+using System.Data;
+using Modul_LKS.Helpers;
 
 namespace Modul_LKS
 {
@@ -15,6 +13,52 @@ namespace Modul_LKS
         public FormTransaksi()
         {
             InitializeComponent();
+        }
+
+        private void FormTransaksi_Load(object sender, EventArgs e)
+        {
+            lblKasir.Text = Session.Nama;
+            MuatBarang();
+        }
+
+        private void MuatBarang()
+        {
+            try
+            {
+                using(SqlConnection connection = Koneksi.GetConnection())
+                {
+                    const string query = @"SELECT id_barang, kode_barang, nama_barang, harga_satuan, jumlah_barang FROM dbo.tbl_barang WHERE jumlah_barang > 0 ORDER BY nama_barang;";
+                    using(SqlDataAdapter adapter =  new SqlDataAdapter(query, connection))
+                    {
+                        DataTable data = new DataTable();
+                        adapter.Fill(data);
+
+                        cmbPilihMenu.DisplayMember = "nama_barang";
+                        cmbPilihMenu.ValueMember = "id_barang";
+                        cmbPilihMenu.DataSource = data;
+                    }
+                }
+                isiHargaDanStock();
+            } catch (Exception ex)
+            {
+                MessageBox.Show($"Gagal memuat barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void isiHargaDanStock()
+        {
+            if (cmbPilihMenu.SelectedItem is not DataRowView baris)
+            {
+                txtHargaSatuan.Clear();
+                return;
+            }
+            long harga = Convert.ToInt64(baris["harga_satuan"]);
+            txtHargaSatuan.Text = harga.ToString("N0");
+        }
+
+        private void cmbPilihMenu_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            isiHargaDanStock();
         }
     }
 }
