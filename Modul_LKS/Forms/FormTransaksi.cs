@@ -25,10 +25,10 @@ namespace Modul_LKS
         {
             try
             {
-                using(SqlConnection connection = Koneksi.GetConnection())
+                using (SqlConnection connection = Koneksi.GetConnection())
                 {
                     const string query = @"SELECT id_barang, kode_barang, nama_barang, harga_satuan, jumlah_barang FROM dbo.tbl_barang WHERE jumlah_barang > 0 ORDER BY nama_barang;";
-                    using(SqlDataAdapter adapter =  new SqlDataAdapter(query, connection))
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(query, connection))
                     {
                         DataTable data = new DataTable();
                         adapter.Fill(data);
@@ -39,7 +39,8 @@ namespace Modul_LKS
                     }
                 }
                 isiHargaDanStock();
-            } catch (Exception ex)
+            }
+            catch (Exception ex)
             {
                 MessageBox.Show($"Gagal memuat barang: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
@@ -56,9 +57,46 @@ namespace Modul_LKS
             txtHargaSatuan.Text = harga.ToString("N0");
         }
 
+        private void HitungSubTotal()
+        {
+            txtTotalHarga.Clear();
+            lblStatusQty.Text = "";
+            if (cmbPilihMenu.SelectedItem is not DataRowView baris)
+            {
+                return;
+            }
+            string teksQty = txtQuantitas.Text.Trim();
+            if (string.IsNullOrWhiteSpace(teksQty))
+            {
+                lblStatusQty.Text = "Quantitas wajib diisi.";
+                return;
+            }
+            if (!long.TryParse(teksQty, out long qty) || qty <= 0)
+            {
+                lblStatusQty.Text = "Quantitas harus berupa angka lebih dari 0.";
+                return;
+            }
+            long stock = Convert.ToInt64(baris["jumlah_barang"]);
+            if (qty > stock)
+            {
+                lblStatusQty.Text = $"Stock hanya tersedia {stock}.";
+                return;
+            }
+            long harga = Convert.ToInt64(baris["harga_satuan"]);
+            decimal subtotal = (decimal)harga * qty;
+            txtTotalHarga.Text = subtotal.ToString("N0");
+            lblStatusQty.Text = "Quantitas tersedia.";
+        }
+
         private void cmbPilihMenu_SelectionChangeCommitted(object sender, EventArgs e)
         {
             isiHargaDanStock();
+            HitungSubTotal();
+        }
+
+        private void txtQuantitas_TextChanged(object sender, EventArgs e)
+        {
+            HitungSubTotal();
         }
     }
 }

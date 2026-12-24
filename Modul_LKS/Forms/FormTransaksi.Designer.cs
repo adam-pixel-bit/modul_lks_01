@@ -34,6 +34,7 @@
             label5 = new Label();
             btnLogout = new Button();
             panel1 = new Panel();
+            lblStatusQty = new Label();
             label19 = new Label();
             label18 = new Label();
             btnBayar = new Button();
@@ -162,6 +163,15 @@
             panel1.Size = new Size(1104, 998);
             panel1.TabIndex = 6;
             // 
+            // lblStatusQty
+            // 
+            lblStatusQty.AutoSize = true;
+            lblStatusQty.Location = new Point(446, 36);
+            lblStatusQty.Name = "lblStatusQty";
+            lblStatusQty.Size = new Size(124, 30);
+            lblStatusQty.TabIndex = 36;
+            lblStatusQty.Text = "lblStatusQty";
+            // 
             // label19
             // 
             label19.AutoSize = true;
@@ -223,6 +233,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(lblStatusQty);
             groupBox1.Controls.Add(label16);
             groupBox1.Controls.Add(label17);
             groupBox1.Controls.Add(label15);
@@ -379,6 +390,7 @@
             txtQuantitas.Name = "txtQuantitas";
             txtQuantitas.Size = new Size(376, 35);
             txtQuantitas.TabIndex = 19;
+            txtQuantitas.TextChanged += txtQuantitas_TextChanged;
             // 
             // label9
             // 
@@ -526,5 +538,6 @@
         private Button btnBayar;
         private Label label19;
         private Label label18;
+        private Label lblStatusQty;
     }
 }
