@@ -34,13 +34,14 @@
             label5 = new Label();
             btnLogout = new Button();
             panel1 = new Panel();
-            lblStatusQty = new Label();
+            btnHapusItem = new Button();
             label19 = new Label();
             label18 = new Label();
             btnBayar = new Button();
             btnSimpan = new Button();
             btnPrint = new Button();
             groupBox1 = new GroupBox();
+            lblStatusQty = new Label();
             label16 = new Label();
             label17 = new Label();
             label15 = new Label();
@@ -130,10 +131,12 @@
             btnLogout.TabIndex = 4;
             btnLogout.Text = "Logout";
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(btnHapusItem);
             panel1.Controls.Add(label19);
             panel1.Controls.Add(label18);
             panel1.Controls.Add(btnBayar);
@@ -163,14 +166,19 @@
             panel1.Size = new Size(1104, 998);
             panel1.TabIndex = 6;
             // 
-            // lblStatusQty
+            // btnHapusItem
             // 
-            lblStatusQty.AutoSize = true;
-            lblStatusQty.Location = new Point(446, 36);
-            lblStatusQty.Name = "lblStatusQty";
-            lblStatusQty.Size = new Size(124, 30);
-            lblStatusQty.TabIndex = 36;
-            lblStatusQty.Text = "lblStatusQty";
+            btnHapusItem.BackColor = Color.Brown;
+            btnHapusItem.FlatStyle = FlatStyle.Flat;
+            btnHapusItem.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnHapusItem.ForeColor = Color.Transparent;
+            btnHapusItem.Location = new Point(917, 290);
+            btnHapusItem.Name = "btnHapusItem";
+            btnHapusItem.Size = new Size(147, 61);
+            btnHapusItem.TabIndex = 36;
+            btnHapusItem.Text = "Hapus Item";
+            btnHapusItem.UseVisualStyleBackColor = false;
+            btnHapusItem.Click += btnHapusItem_Click;
             // 
             // label19
             // 
@@ -247,6 +255,15 @@
             groupBox1.TabIndex = 25;
             groupBox1.TabStop = false;
             // 
+            // lblStatusQty
+            // 
+            lblStatusQty.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblStatusQty.Location = new Point(549, 29);
+            lblStatusQty.Name = "lblStatusQty";
+            lblStatusQty.Size = new Size(451, 32);
+            lblStatusQty.TabIndex = 36;
+            lblStatusQty.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // label16
             // 
             label16.AutoSize = true;
@@ -299,9 +316,11 @@
             dgvKeranjang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvKeranjang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvKeranjang.Location = new Point(6, 79);
+            dgvKeranjang.MultiSelect = false;
             dgvKeranjang.Name = "dgvKeranjang";
             dgvKeranjang.ReadOnly = true;
             dgvKeranjang.RowHeadersWidth = 72;
+            dgvKeranjang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvKeranjang.Size = new Size(994, 262);
             dgvKeranjang.TabIndex = 28;
             // 
@@ -320,12 +339,13 @@
             btnReset.FlatStyle = FlatStyle.Flat;
             btnReset.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReset.ForeColor = Color.Transparent;
-            btnReset.Location = new Point(917, 261);
+            btnReset.Location = new Point(917, 218);
             btnReset.Name = "btnReset";
             btnReset.Size = new Size(147, 61);
             btnReset.TabIndex = 26;
             btnReset.Text = "Reset";
             btnReset.UseVisualStyleBackColor = false;
+            btnReset.Click += btnReset_Click;
             // 
             // label12
             // 
@@ -343,12 +363,13 @@
             btnTambah.FlatStyle = FlatStyle.Flat;
             btnTambah.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnTambah.ForeColor = Color.Transparent;
-            btnTambah.Location = new Point(917, 185);
+            btnTambah.Location = new Point(917, 142);
             btnTambah.Name = "btnTambah";
             btnTambah.Size = new Size(147, 61);
             btnTambah.TabIndex = 25;
             btnTambah.Text = "Tambah";
             btnTambah.UseVisualStyleBackColor = false;
+            btnTambah.Click += btnTambah_Click;
             // 
             // txtHargaSatuan
             // 
@@ -447,14 +468,15 @@
             // 
             // lblKasir
             // 
-            lblKasir.AutoSize = true;
+            lblKasir.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblKasir.BackColor = Color.LightCoral;
             lblKasir.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblKasir.Location = new Point(883, 47);
+            lblKasir.Location = new Point(863, 38);
             lblKasir.Name = "lblKasir";
-            lblKasir.Size = new Size(99, 38);
+            lblKasir.Size = new Size(201, 38);
             lblKasir.TabIndex = 11;
             lblKasir.Text = "Kasir 1";
+            lblKasir.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label3
             // 
@@ -539,5 +561,6 @@
         private Label label19;
         private Label label18;
         private Label lblStatusQty;
+        private Button btnHapusItem;
     }
 }
