@@ -34,8 +34,10 @@
             label5 = new Label();
             btnLogout = new Button();
             panel1 = new Panel();
+            txtCash = new TextBox();
+            lblkembalian = new Label();
+            label6 = new Label();
             btnHapusItem = new Button();
-            label19 = new Label();
             label18 = new Label();
             btnBayar = new Button();
             btnSimpan = new Button();
@@ -66,7 +68,6 @@
             lblKasir = new Label();
             label3 = new Label();
             label2 = new Label();
-            label6 = new Label();
             pnlSidebar.SuspendLayout();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -137,9 +138,10 @@
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(txtCash);
+            panel1.Controls.Add(lblkembalian);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(btnHapusItem);
-            panel1.Controls.Add(label19);
             panel1.Controls.Add(label18);
             panel1.Controls.Add(btnBayar);
             panel1.Controls.Add(btnSimpan);
@@ -168,6 +170,35 @@
             panel1.Size = new Size(1104, 998);
             panel1.TabIndex = 6;
             // 
+            // txtCash
+            // 
+            txtCash.BackColor = Color.SlateGray;
+            txtCash.BorderStyle = BorderStyle.FixedSingle;
+            txtCash.ForeColor = Color.White;
+            txtCash.Location = new Point(58, 826);
+            txtCash.Name = "txtCash";
+            txtCash.Size = new Size(168, 35);
+            txtCash.TabIndex = 38;
+            // 
+            // lblkembalian
+            // 
+            lblkembalian.Location = new Point(258, 959);
+            lblkembalian.Name = "lblkembalian";
+            lblkembalian.Size = new Size(185, 30);
+            lblkembalian.TabIndex = 37;
+            lblkembalian.Text = "Rp. 0";
+            // 
+            // label6
+            // 
+            label6.BackColor = Color.WhiteSmoke;
+            label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(222, 826);
+            label6.Name = "label6";
+            label6.Size = new Size(176, 35);
+            label6.TabIndex = 37;
+            label6.Text = "Cash";
+            label6.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // btnHapusItem
             // 
             btnHapusItem.BackColor = Color.Brown;
@@ -181,17 +212,6 @@
             btnHapusItem.Text = "Hapus Item";
             btnHapusItem.UseVisualStyleBackColor = false;
             btnHapusItem.Click += btnHapusItem_Click;
-            // 
-            // label19
-            // 
-            label19.BackColor = SystemColors.ActiveCaption;
-            label19.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label19.Location = new Point(58, 817);
-            label19.Name = "label19";
-            label19.Size = new Size(176, 48);
-            label19.TabIndex = 35;
-            label19.Text = "Cash";
-            label19.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label18
             // 
@@ -215,6 +235,7 @@
             btnBayar.TabIndex = 29;
             btnBayar.Text = "Bayar";
             btnBayar.UseVisualStyleBackColor = false;
+            btnBayar.Click += btnBayar_Click;
             // 
             // btnSimpan
             // 
@@ -280,6 +301,7 @@
             lblTotalHarga.Name = "lblTotalHarga";
             lblTotalHarga.Size = new Size(185, 30);
             lblTotalHarga.TabIndex = 32;
+            lblTotalHarga.Text = "Rp. 0";
             // 
             // label15
             // 
@@ -500,17 +522,6 @@
             label2.TabIndex = 9;
             label2.Text = "FORM TRANSAKSI";
             // 
-            // label6
-            // 
-            label6.BackColor = Color.WhiteSmoke;
-            label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label6.Location = new Point(194, 817);
-            label6.Name = "label6";
-            label6.Size = new Size(176, 48);
-            label6.TabIndex = 37;
-            label6.Text = "Cash";
-            label6.TextAlign = ContentAlignment.MiddleLeft;
-            // 
             // FormTransaksi
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
@@ -568,10 +579,11 @@
         private Label label14;
         private Button btnSimpan;
         private Button btnBayar;
-        private Label label19;
         private Label label18;
         private Label lblStatusQty;
         private Button btnHapusItem;
         private Label label6;
+        private Label lblkembalian;
+        private TextBox txtCash;
     }
 }
