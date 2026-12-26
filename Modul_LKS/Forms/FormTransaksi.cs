@@ -16,21 +16,30 @@ namespace Modul_LKS
             _keranjang.Columns.Add("nama_barang", typeof(string));
             _keranjang.Columns.Add("harga_satuan", typeof(long));
             _keranjang.Columns.Add("qty", typeof(long));
-            _keranjang.Columns.Add("total_harga", typeof(long));
-
+            _keranjang.Columns.Add("total_harga", typeof(decimal));
             dgvKeranjang.DataSource = _keranjang;
-
             dgvKeranjang.Columns["id_barang"].Visible = false;
             dgvKeranjang.Columns["kode_barang"].HeaderText = "Kode Barang";
-            dgvKeranjang.Columns["nama_barang"].HeaderText = "Nama Barang";
-            dgvKeranjang.Columns["harga_Satuan"].HeaderText = "Harga Satuan";
+            dgvKeranjang.Columns["nama_barang"].HeaderText = "Nana Barang";
+            dgvKeranjang.Columns["harga_satuan"].HeaderText = "Harga Satuan";
             dgvKeranjang.Columns["qty"].HeaderText = "Qty";
-            dgvKeranjang.Columns["total_harga"].HeaderText = "Total Harga";
+            dgvKeranjang.Columns["total_harga"].HeaderText = "Satuan";
+        }
+
+        private void perbaruiTotalkeranjang()
+        {
+            decimal total = 0;
+            foreach(DataRow baris in _keranjang.Rows)
+            {
+                total += Convert.ToDecimal(baris["total_harga"]);
+            }
+            lblTotalHarga.Text = $"Rp. {total:N0}";
         }
         public FormTransaksi()
         {
             InitializeComponent();
             SiapkanKeranjang();
+            perbaruiTotalkeranjang();
         }
 
         private void FormTransaksi_Load(object sender, EventArgs e)
@@ -146,78 +155,79 @@ namespace Modul_LKS
 
         private void btnTambah_Click(object sender, EventArgs e)
         {
-            if (cmbPilihMenu.SelectedItem is not DataRowView barang)
+            if(cmbPilihMenu.SelectedItem is not DataRowView barang)
             {
-                MessageBox.Show("Pilih barang terlebih dahulu");
+                MessageBox.Show("Pilih barang terlebih dahulu.");
                 return;
             }
-            if (!long.TryParse(txtQuantitas.Text, out long qty) || qty <= 0)
+            if(!long.TryParse(txtQuantitas.Text, out long qty) || qty <= 0)
             {
-                MessageBox.Show("Quantitas harus berupa angka lebih dari 0");
-                txtQuantitas.Focus();
+                MessageBox.Show("Qty harus berupa angka lebih dari 0");
+                txtQuantitas.Clear();
                 return;
             }
             int idBarang = Convert.ToInt32(barang["id_barang"]);
             string kodeBarang = barang["kode_barang"].ToString();
             string namaBarang = barang["nama_barang"].ToString();
-            long harga = Convert.ToInt64(barang["harga_satuan"]);
+            long harga_satuan = Convert.ToInt64(barang["harga_satuan"]);
             long stock = Convert.ToInt64(barang["jumlah_barang"]);
 
             DataRow barangDiKeranjang = null;
-            foreach (DataRow baris in _keranjang.Rows)
+            foreach(DataRow baris in _keranjang.Rows)
             {
-                int idkeranjang = Convert.ToInt32(baris["id_barang"]);
-                if (idkeranjang == idBarang)
+                int idDiKeranjang = Convert.ToInt32(baris["id_barang"]);
+                if(idDiKeranjang == idBarang)
                 {
                     barangDiKeranjang = baris;
                     break;
                 }
             }
-            long qtysebelumnya = 0;
-            if (barangDiKeranjang != null)
+            long qtySebelumnya = 0;
+            if(barangDiKeranjang != null)
             {
-                qtysebelumnya = Convert.ToInt64(barangDiKeranjang["qty"]);
+                qtySebelumnya = Convert.ToInt64(barangDiKeranjang["qty"]);
             }
-            if (qty > stock - qtysebelumnya)
+            if(qty > stock - qtySebelumnya)
             {
-                MessageBox.Show($"Qty keranjang akan melebihi stok. Stok tersedia {stock}, " + $"Qty di keranjang {qtysebelumnya}.");
+                MessageBox.Show($"Qty melebihi stock. Stock hanya tersedia {stock}" + $"Qty dikeranjang {qtySebelumnya}");
                 return;
             }
-            long qtyakhir = qtysebelumnya + qty;
-            decimal subtotal = (decimal)harga * qtyakhir;
-            if (barangDiKeranjang == null)
+            long qtyAkhir = qty +  qtySebelumnya;
+            decimal subTotal = (decimal)qtyAkhir * harga_satuan;
+            if(barangDiKeranjang == null)
             {
-                _keranjang.Rows.Add(idBarang, kodeBarang, namaBarang, harga, qtyakhir, subtotal);
-            }
-            else
+                _keranjang.Rows.Add(idBarang, kodeBarang, namaBarang, harga_satuan, qtyAkhir, subTotal);
+            } else
             {
-                barangDiKeranjang["qty"] = qtyakhir;
-                barangDiKeranjang["total_harga"] = subtotal;
+                barangDiKeranjang["qty"] = qtyAkhir;
+                barangDiKeranjang["total_harga"] = subTotal;
             }
             txtQuantitas.Clear();
             txtTotalHarga.Clear();
             lblStatusQty.Text = "";
+            perbaruiTotalkeranjang();
         }
 
         private void btnHapusItem_Click(object sender, EventArgs e)
         {
-            if (dgvKeranjang.CurrentRow == null)
+            if(dgvKeranjang.CurrentRow == null)
             {
-                MessageBox.Show("Pilih barang diketanjang yang ingin dihapus.");
+                MessageBox.Show("Pilih barang barang dikeranjang yang ingin dihapus");
                 return;
             }
-            if (dgvKeranjang.CurrentRow.DataBoundItem is not DataRowView baris)
+            if(dgvKeranjang.CurrentRow.DataBoundItem is not DataRowView baris)
             {
                 return;
             }
             baris.Row.Delete();
+            perbaruiTotalkeranjang();
         }
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            if(_keranjang.Rows.Count == 0)
+            if (_keranjang.Rows.Count == 0) //cek apakag udah ada datanya ap belum
             {
-                MessageBox.Show("Keranjang masih kosong");
+                MessageBox.Show("Keranjang masih kosong.");
                 return;
             }
             DialogResult konfirmasi = MessageBox.Show("Hapus semua barang dari keranjang?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
@@ -225,10 +235,11 @@ namespace Modul_LKS
             {
                 return;
             }
-            _keranjang.Clear();
+            _keranjang.Clear(); //ini buat hapus semua datanya (penting)
             txtQuantitas.Clear();
             txtTotalHarga.Clear();
             lblStatusQty.Text = "";
+            perbaruiTotalkeranjang();
         }
     }
 }

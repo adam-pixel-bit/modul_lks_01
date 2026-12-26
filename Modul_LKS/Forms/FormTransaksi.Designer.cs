@@ -42,8 +42,8 @@
             btnPrint = new Button();
             groupBox1 = new GroupBox();
             lblStatusQty = new Label();
-            label16 = new Label();
-            label17 = new Label();
+            lblDisc = new Label();
+            lblTotalHarga = new Label();
             label15 = new Label();
             label14 = new Label();
             label13 = new Label();
@@ -66,6 +66,7 @@
             lblKasir = new Label();
             label3 = new Label();
             label2 = new Label();
+            label6 = new Label();
             pnlSidebar.SuspendLayout();
             panel1.SuspendLayout();
             groupBox1.SuspendLayout();
@@ -136,6 +137,7 @@
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.Controls.Add(label6);
             panel1.Controls.Add(btnHapusItem);
             panel1.Controls.Add(label19);
             panel1.Controls.Add(label18);
@@ -182,13 +184,14 @@
             // 
             // label19
             // 
-            label19.AutoSize = true;
+            label19.BackColor = SystemColors.ActiveCaption;
             label19.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label19.Location = new Point(58, 827);
+            label19.Location = new Point(58, 817);
             label19.Name = "label19";
-            label19.Size = new Size(78, 38);
+            label19.Size = new Size(176, 48);
             label19.TabIndex = 35;
             label19.Text = "Cash";
+            label19.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // label18
             // 
@@ -242,8 +245,8 @@
             // groupBox1
             // 
             groupBox1.Controls.Add(lblStatusQty);
-            groupBox1.Controls.Add(label16);
-            groupBox1.Controls.Add(label17);
+            groupBox1.Controls.Add(lblDisc);
+            groupBox1.Controls.Add(lblTotalHarga);
             groupBox1.Controls.Add(label15);
             groupBox1.Controls.Add(label14);
             groupBox1.Controls.Add(label13);
@@ -264,23 +267,19 @@
             lblStatusQty.TabIndex = 36;
             lblStatusQty.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // label16
+            // lblDisc
             // 
-            label16.AutoSize = true;
-            label16.Location = new Point(805, 380);
-            label16.Name = "label16";
-            label16.Size = new Size(52, 30);
-            label16.TabIndex = 33;
-            label16.Text = "Disc";
+            lblDisc.Location = new Point(815, 380);
+            lblDisc.Name = "lblDisc";
+            lblDisc.Size = new Size(185, 30);
+            lblDisc.TabIndex = 33;
             // 
-            // label17
+            // lblTotalHarga
             // 
-            label17.AutoSize = true;
-            label17.Location = new Point(805, 350);
-            label17.Name = "label17";
-            label17.Size = new Size(119, 30);
-            label17.TabIndex = 32;
-            label17.Text = "Total Harga";
+            lblTotalHarga.Location = new Point(815, 350);
+            lblTotalHarga.Name = "lblTotalHarga";
+            lblTotalHarga.Size = new Size(185, 30);
+            lblTotalHarga.TabIndex = 32;
             // 
             // label15
             // 
@@ -501,6 +500,17 @@
             label2.TabIndex = 9;
             label2.Text = "FORM TRANSAKSI";
             // 
+            // label6
+            // 
+            label6.BackColor = Color.WhiteSmoke;
+            label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Location = new Point(194, 817);
+            label6.Name = "label6";
+            label6.Size = new Size(176, 48);
+            label6.TabIndex = 37;
+            label6.Text = "Cash";
+            label6.TextAlign = ContentAlignment.MiddleLeft;
+            // 
             // FormTransaksi
             // 
             AutoScaleDimensions = new SizeF(12F, 30F);
@@ -552,8 +562,8 @@
         private DataGridView dgvKeranjang;
         private Label label13;
         private Button btnPrint;
-        private Label label16;
-        private Label label17;
+        private Label lblDisc;
+        private Label lblTotalHarga;
         private Label label15;
         private Label label14;
         private Button btnSimpan;
@@ -562,5 +572,6 @@
         private Label label18;
         private Label lblStatusQty;
         private Button btnHapusItem;
+        private Label label6;
     }
 }
