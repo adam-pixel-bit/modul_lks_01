@@ -35,9 +35,9 @@ namespace Modul_LKS
         private decimal hitungTotalKeranjang()
         {
             decimal total = 0;
-            foreach (DataRow baris in _keranjang.Rows)
+            foreach(DataRow baris in _keranjang.Rows)
             {
-                total += Convert.ToDecimal(baris["total_harga"]);
+                total += Convert.ToInt64(baris["total_harga"]);
             }
             return total;
         }

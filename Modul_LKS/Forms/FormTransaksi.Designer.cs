@@ -182,16 +182,17 @@
             // 
             // lblkembalian
             // 
-            lblkembalian.Location = new Point(258, 959);
+            lblkembalian.Font = new Font("Segoe UI", 11.1428576F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblkembalian.Location = new Point(258, 948);
             lblkembalian.Name = "lblkembalian";
-            lblkembalian.Size = new Size(185, 30);
+            lblkembalian.Size = new Size(185, 41);
             lblkembalian.TabIndex = 37;
             lblkembalian.Text = "Rp. 0";
             // 
             // label6
             // 
             label6.BackColor = Color.WhiteSmoke;
-            label6.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.Location = new Point(222, 826);
             label6.Name = "label6";
             label6.Size = new Size(176, 35);
@@ -216,10 +217,10 @@
             // label18
             // 
             label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.Location = new Point(58, 959);
+            label18.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label18.Location = new Point(58, 953);
             label18.Name = "label18";
-            label18.Size = new Size(194, 30);
+            label18.Size = new Size(186, 30);
             label18.TabIndex = 34;
             label18.Text = "Jumlah Kembalian";
             // 
